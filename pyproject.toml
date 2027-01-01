@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==75.6.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markdown-editorial-linter"
+version = "0.1.0"
+description = "Offline Markdown editorial checks for local files"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "markdown-editorial-linter contributors"}]
+keywords = ["markdown", "lint", "editorial", "headings"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Documentation",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = [
+  "PyYAML==6.0.2",
+  "markdown-it-py==3.0.0",
+]
+
+[project.scripts]
+markdown-editorial-linter = "markdown_editorial_linter.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+markdown_editorial_linter = ["py.typed"]

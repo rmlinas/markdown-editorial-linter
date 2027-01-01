@@ -1,0 +1,6 @@
+editorial:
+  forbidden_phrases:
+    - very unique
+  max_sentence_words: 8
+  require_single_h1: true
+  no_heading_skips: true
